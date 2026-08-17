@@ -1,0 +1,1471 @@
+Yes. For this idea, I’d build the MVP around clinics/doctors managing a live queue, rather than trying to become a doctor-discovery marketplace immediately.
+
+Below is a Lovable-ready PRD in Markdown. It is detailed enough to create a functional app while keeping the first version focused.
+
+PRD — Instant Doctor Queue
+
+1. Product Overview
+
+Product Name: QueueDoc
+Type: Web application / SaaS
+Primary Users: Doctors, clinics, patients
+Primary Goal: Reduce patient waiting time by providing a real-time digital appointment and queue system.
+
+Core Value Proposition
+
+> Join the queue remotely, track your position live, and arrive when it's almost your turn.
+
+
+
+Patients should not need to sit in a clinic waiting room for hours.
+
+Doctors should be able to manage walk-ins and appointments through a simple live queue.
+
+
+---
+
+2. Problem
+
+Traditional doctor appointments often work like this:
+
+1. Patient calls or visits the clinic.
+
+
+2. Receptionist gives an approximate appointment time.
+
+
+3. Doctor gets delayed because of previous patients.
+
+
+4. Patient waits in the clinic.
+
+
+5. Patient doesn't know their actual position in the queue.
+
+
+
+This creates:
+
+Long waiting times
+
+Crowded waiting rooms
+
+Frustrated patients
+
+Difficult queue management for receptionists
+
+Poor visibility into doctor's availability
+
+
+QueueDoc solves this using a real-time digital queue.
+
+
+---
+
+3. Target Users
+
+Patient
+
+A patient who wants to:
+
+Find a clinic/doctor
+
+Check whether the doctor is currently available
+
+Join the queue
+
+Receive a digital token
+
+Track their position
+
+See estimated waiting time
+
+Receive notifications
+
+Know when to arrive
+
+
+Doctor
+
+A doctor who wants to:
+
+Create/manage their clinic
+
+Start and stop daily queues
+
+See patients waiting
+
+Call the next patient
+
+Skip patients
+
+Complete consultations
+
+Handle walk-ins
+
+View daily statistics
+
+
+Receptionist
+
+Optional staff account that can:
+
+Add patients manually
+
+Manage queues
+
+Create appointments
+
+Check patients in
+
+Call patients
+
+
+
+---
+
+4. MVP Scope
+
+The first version should contain:
+
+Patient
+
+Landing page
+
+Doctor/clinic search
+
+Doctor profile
+
+Live queue status
+
+Join queue
+
+Digital token
+
+Queue tracking
+
+Appointment history
+
+Notifications
+
+
+Doctor
+
+Authentication
+
+Doctor dashboard
+
+Queue management
+
+Patient management
+
+Appointment management
+
+Clinic profile
+
+Daily statistics
+
+
+Admin
+
+User management
+
+Doctor approval
+
+Clinic management
+
+Basic platform analytics
+
+
+
+---
+
+5. Main User Flow
+
+Patient Flow
+
+Landing Page
+      ↓
+Find Doctor
+      ↓
+Doctor Profile
+      ↓
+View Live Queue
+      ↓
+Join Queue
+      ↓
+Enter Patient Details
+      ↓
+Receive Token
+      ↓
+Track Queue
+      ↓
+Notification: "3 patients ahead"
+      ↓
+Notification: "You're next"
+      ↓
+Arrive at clinic
+      ↓
+Consultation
+      ↓
+Queue Completed
+
+
+---
+
+6. Patient Experience
+
+Landing Page
+
+Hero section:
+
+> Stop Waiting. Know Your Turn.
+
+
+
+Subtitle:
+
+> Join your doctor's live queue remotely and know approximately when it's your turn.
+
+
+
+Primary CTA:
+
+Find a Doctor
+
+Secondary CTA:
+
+For Doctors
+
+
+---
+
+Doctor Search
+
+Patient can search:
+
+Doctor name
+
+Clinic name
+
+Specialty
+
+Location
+
+
+Filters:
+
+Available now
+
+Accepting patients
+
+Distance
+
+Specialty
+
+
+Doctor cards should show:
+
+Dr. Rahul Sharma
+General Physician
+
+● Available now
+
+12 patients waiting
+~45 min estimated wait
+
+[View Queue]
+
+
+---
+
+7. Doctor Profile
+
+Display:
+
+Dr. Rahul Sharma
+General Physician
+
+★★★★★ 4.8
+
+Clinic:
+Sharma Health Clinic
+
+Location:
+Indore, Madhya Pradesh
+
+Today's Status:
+🟢 Currently consulting
+
+Patients waiting:
+12
+
+Estimated waiting time:
+45 minutes
+
+[Join Queue]
+
+Additional information:
+
+Consultation fee
+
+Working hours
+
+Address
+
+Contact
+
+Available days
+
+Services
+
+
+
+---
+
+8. Joining Queue
+
+Before joining:
+
+Dr. Rahul Sharma
+
+Current token: #37
+
+Patients waiting: 8
+
+Estimated wait:
+~35 minutes
+
+Your estimated token:
+#46
+
+[Join Queue]
+
+Patient enters:
+
+Full name
+
+Phone number
+
+Age
+
+Gender
+
+Reason for visit (optional)
+
+
+Then create queue entry.
+
+
+---
+
+9. Digital Token
+
+After joining:
+
+You're in the Queue 🎉
+
+Dr. Rahul Sharma
+
+Your Token
+
+#46
+
+Currently serving
+
+#38
+
+Patients ahead
+
+8
+
+Estimated wait
+
+~35 min
+
+[Track Queue]
+
+The token should remain accessible through a unique URL.
+
+Example:
+
+/queue/{unique-token-id}
+
+This allows the patient to check their status without constantly logging in.
+
+
+---
+
+10. Live Queue
+
+The queue page updates automatically.
+
+Example:
+
+Dr. Rahul Sharma
+
+🟢 Live Queue
+
+Currently consulting
+
+#38
+
+Next
+
+#39
+
+Your token
+
+#46
+
+Patients ahead
+
+7
+
+Estimated wait
+
+30 min
+
+When the doctor completes a patient:
+
+#38 → Completed
+#39 → Consulting
+
+The patient interface updates automatically.
+
+Use realtime database subscriptions.
+
+
+---
+
+11. Queue States
+
+Every queue entry should have one of these states:
+
+WAITING
+CALLED
+CONSULTING
+COMPLETED
+SKIPPED
+CANCELLED
+NO_SHOW
+
+State transition:
+
+WAITING
+   ↓
+CALLED
+   ↓
+CONSULTING
+   ↓
+COMPLETED
+
+Alternative:
+
+WAITING → SKIPPED
+WAITING → CANCELLED
+CALLED → NO_SHOW
+
+
+---
+
+12. Doctor Dashboard
+
+Doctor dashboard should be extremely simple.
+
+Header
+
+Good Morning, Dr. Sharma
+
+Monday, August 17
+
+Queue Status: 🟢 Active
+
+[Pause Queue]
+
+Current Patient
+
+Large card:
+
+CURRENT PATIENT
+
+Token #38
+
+Rahul Verma
+
+Age: 34
+
+Reason:
+General consultation
+
+[Complete Consultation]
+[Skip]
+
+Next Patients
+
+NEXT
+
+#39  Priya Sharma
+#40  Amit Jain
+#41  Neha Patel
+#42  Rohan Singh
+
+Each patient should show:
+
+Token
+
+Name
+
+Arrival time
+
+Status
+
+
+
+---
+
+13. Doctor Queue Controls
+
+Doctor should have:
+
+Start Queue
+
+Creates today's queue.
+
+Pause Queue
+
+Temporarily stops new patients from joining.
+
+Resume Queue
+
+Allows patients to join again.
+
+Call Next
+
+Moves the next patient:
+
+WAITING → CALLED
+
+Start Consultation
+
+CALLED → CONSULTING
+
+Complete
+
+CONSULTING → COMPLETED
+
+Skip
+
+WAITING → SKIPPED
+
+Cancel Queue
+
+Ends the queue for the day.
+
+
+---
+
+14. Walk-in Patient
+
+Doctor/receptionist can manually add a patient.
+
+Form:
+
+Patient Name
+Phone Number
+Age
+Gender
+Reason for Visit
+
+[Add to Queue]
+
+System generates a token automatically.
+
+Example:
+
+Walk-in added
+
+Token: #49
+
+
+---
+
+15. Appointment System
+
+The MVP should support two types of patients:
+
+Queue Patient
+
+Patient joins the live queue.
+
+Scheduled Appointment
+
+Patient receives a predefined appointment slot.
+
+Example:
+
+10:00 AM
+10:30 AM
+11:00 AM
+11:30 AM
+
+Appointments should appear in the doctor's dashboard.
+
+However, live queue should remain the primary feature.
+
+
+---
+
+16. Notifications
+
+The system should support browser notifications initially.
+
+Notification triggers:
+
+Queue joined
+
+> You're successfully added to Dr. Sharma's queue.
+
+
+
+Three patients remaining
+
+> You're 3 patients away.
+
+
+
+One patient remaining
+
+> You're next. Please prepare to visit the clinic.
+
+
+
+Called
+
+> Dr. Sharma is ready for you.
+
+
+
+Queue paused
+
+> The clinic has temporarily paused the queue.
+
+
+
+For production, SMS/WhatsApp notifications can be added later.
+
+
+---
+
+17. QR Code Feature
+
+Every clinic should have a QR code.
+
+Example:
+
+Scan to Join Queue
+
+[ QR CODE ]
+
+QueueDoc
+
+Scanning opens:
+
+/clinic/{clinic-slug}
+
+Patient can immediately see:
+
+Dr. Sharma
+
+🟢 Queue Active
+
+Currently:
+#38
+
+Waiting:
+8 patients
+
+[Join Queue]
+
+This is particularly useful at the clinic reception.
+
+
+---
+
+18. Doctor Onboarding
+
+Doctor clicks:
+
+Register as Doctor
+
+Form:
+
+Full Name
+Email
+Phone
+Specialization
+Medical Registration Number
+Clinic Name
+Clinic Address
+City
+Consultation Fee
+Working Hours
+Profile Photo
+
+Account initially becomes:
+
+PENDING_VERIFICATION
+
+Admin can approve it.
+
+After approval:
+
+VERIFIED
+
+
+---
+
+19. Authentication
+
+Support:
+
+Patient
+
+Phone number
+
+OTP
+
+Optional email
+
+
+Doctor
+
+Email/password
+
+Google login optional
+
+
+Admin
+
+Email/password
+
+
+Use secure authentication.
+
+
+---
+
+20. Database Architecture
+
+Use Supabase PostgreSQL.
+
+users
+
+id
+name
+email
+phone
+role
+avatar_url
+created_at
+
+Roles:
+
+PATIENT
+DOCTOR
+RECEPTIONIST
+ADMIN
+
+
+---
+
+doctors
+
+id
+user_id
+specialization
+registration_number
+bio
+consultation_fee
+verification_status
+created_at
+
+
+---
+
+clinics
+
+id
+doctor_id
+name
+address
+city
+latitude
+longitude
+phone
+opening_time
+closing_time
+created_at
+
+
+---
+
+queues
+
+id
+clinic_id
+doctor_id
+queue_date
+status
+current_token
+started_at
+ended_at
+
+Queue status:
+
+NOT_STARTED
+ACTIVE
+PAUSED
+COMPLETED
+
+
+---
+
+queue_entries
+
+id
+queue_id
+patient_id
+token_number
+status
+joined_at
+called_at
+consultation_started_at
+completed_at
+estimated_wait_time
+reason
+
+
+---
+
+appointments
+
+id
+doctor_id
+patient_id
+clinic_id
+appointment_date
+appointment_time
+status
+notes
+created_at
+
+
+---
+
+notifications
+
+id
+user_id
+title
+message
+type
+is_read
+created_at
+
+
+---
+
+21. Queue Logic
+
+The system must automatically calculate:
+
+Current token
+
+latest completed/current token
+
+Patients ahead
+
+Number of WAITING entries
+with token_number < patient's token
+
+Estimated wait
+
+Basic MVP formula:
+
+patients_ahead × average_consultation_time
+
+Example:
+
+8 patients × 5 minutes
+
+= 40 minutes
+
+The average consultation time should be calculated from previous completed consultations.
+
+Default:
+
+5 minutes
+
+Doctor can manually change:
+
+Average consultation time:
+[5] minutes
+
+
+---
+
+22. Real-Time Architecture
+
+Use Supabase Realtime.
+
+When doctor changes:
+
+#38 → COMPLETED
+
+the database updates.
+
+All connected patient pages receive the change.
+
+Patient UI automatically updates:
+
+Currently consulting:
+#39
+
+Patients ahead:
+7
+
+No manual refresh should be required.
+
+
+---
+
+23. Security
+
+Patients should only see limited information about other queue entries.
+
+For example:
+
+❌ Don't show:
+
+#39
+Priya Sharma
+Age 34
+Medical reason
+
+Instead show:
+
+#39
+Waiting
+
+The patient should only see their own:
+
+Name
+
+Token
+
+Status
+
+Queue position
+
+Estimated wait
+
+
+Use Supabase Row Level Security.
+
+Doctors can only access their own clinics and queues.
+
+Patients can only access their own patient information.
+
+
+---
+
+24. Admin Dashboard
+
+Admin should see:
+
+Total Doctors
+Total Clinics
+Total Patients
+Active Queues
+Today's Consultations
+
+Doctor management:
+
+Dr. Sharma
+General Physician
+Indore
+
+Status: Pending
+
+[Approve]
+[Reject]
+[View Profile]
+
+Clinic management:
+
+Clinic
+Doctor
+Location
+Status
+
+
+---
+
+25. Analytics
+
+Doctor dashboard:
+
+Today's Patients       38
+Completed              31
+Cancelled               4
+No Shows                3
+
+Average Consultation   7 min
+
+Average Waiting Time   34 min
+
+Weekly:
+
+Mon  42
+Tue  37
+Wed  51
+Thu  46
+Fri  39
+Sat  54
+
+
+---
+
+26. UI/UX
+
+The design should feel:
+
+Medical
+
+Clean
+
+Trustworthy
+
+Modern
+
+Extremely simple
+
+
+Avoid an overly complicated healthcare aesthetic.
+
+Design principles
+
+Large typography
+
+Clear status indicators
+
+Large buttons
+
+Minimal forms
+
+Mobile-first
+
+Accessible contrast
+
+Fast loading
+
+
+Patients will primarily use the application on their phones.
+
+
+---
+
+27. Pages
+
+Public
+
+/
+ /doctors
+ /doctors/:id
+ /clinics/:id
+ /login
+ /register
+
+Patient
+
+/patient/dashboard
+/patient/queue/:id
+/patient/appointments
+/patient/profile
+
+Doctor
+
+/doctor/dashboard
+/doctor/queue
+/doctor/appointments
+/doctor/patients
+/doctor/clinic
+/doctor/settings
+
+Admin
+
+/admin
+/admin/doctors
+/admin/clinics
+/admin/users
+/admin/analytics
+
+
+---
+
+28. Tech Stack
+
+Use:
+
+Frontend
+
+React
+TypeScript
+Tailwind CSS
+shadcn/ui
+
+Backend
+
+Supabase
+
+Use:
+
+Supabase Auth
+Supabase PostgreSQL
+Supabase Realtime
+Supabase Storage
+Supabase Row Level Security
+
+Deployment
+
+Vercel
+
+
+---
+
+29. Important MVP Rule
+
+Do not build these initially:
+
+Video consultation
+
+Online prescriptions
+
+Medical records
+
+Payments
+
+AI diagnosis
+
+Pharmacy
+
+Insurance
+
+Complex doctor marketplace
+
+Hospital management
+
+Full EMR
+
+
+They will massively increase complexity.
+
+The MVP is about:
+
+> LIVE QUEUE + DIGITAL TOKEN + REAL-TIME PATIENT POSITION
+
+
+
+
+---
+
+30. Monetization
+
+Start with:
+
+Free Trial
+
+30 days free.
+
+Then:
+
+Doctor
+
+₹499/month
+
+Includes:
+
+Live queue
+
+Digital tokens
+
+Patient management
+
+QR code
+
+Basic analytics
+
+
+Professional
+
+₹999/month
+
+Includes:
+
+Everything in Basic
+
+Appointments
+
+Staff accounts
+
+Notifications
+
+Advanced analytics
+
+
+Clinic
+
+₹1,999+/month
+
+Multiple doctors and staff.
+
+
+---
+
+31. Landing Page Messaging
+
+Main headline:
+
+> Stop Making Patients Wait.
+
+
+
+Subheadline:
+
+> Give your patients a live view of your queue so they know exactly when to come in.
+
+
+
+CTA:
+
+Start Free
+
+Secondary CTA:
+
+See How It Works
+
+Feature cards:
+
+Live Queue
+
+Patients see their position in real time.
+
+Digital Tokens
+
+Replace paper tokens with a digital queue.
+
+Smart Waiting Time
+
+Automatically estimate consultation time.
+
+Patient Notifications
+
+Tell patients when they're getting close.
+
+QR Check-In
+
+Patients scan and join instantly.
+
+
+---
+
+32. Critical Edge Cases
+
+The application must handle:
+
+Doctor pauses queue
+
+Existing patients remain in queue.
+
+New patients cannot join.
+
+Doctor closes queue
+
+No new patients can join.
+
+Existing patients remain visible.
+
+Patient cancels
+
+Their queue entry becomes:
+
+CANCELLED
+
+Patient doesn't respond
+
+Doctor can:
+
+SKIP
+
+Doctor skips a patient
+
+Patient sees:
+
+> Your token has been skipped. Please contact the clinic.
+
+
+
+Doctor changes consultation time
+
+Estimated waiting time recalculates.
+
+Patient refreshes page
+
+Queue state persists.
+
+Patient loses internet
+
+On reconnect, latest queue state is loaded.
+
+
+---
+
+33. MVP Success Metrics
+
+Track:
+
+Number of registered doctors
+Number of active clinics
+Number of patients joining queues
+Average patients per queue
+Average waiting time
+Average consultation time
+Queue completion rate
+Patient cancellation rate
+Doctor retention
+
+The most important metric:
+
+> Average reduction in physical waiting time.
+
+
+
+
+---
+
+34. Version 1 Roadmap
+
+Phase 1 — Core
+
+Build:
+
+Authentication
+Doctor registration
+Clinic creation
+Patient registration
+Queue creation
+Join queue
+Digital token
+Doctor dashboard
+Patient queue page
+
+Phase 2 — Real-time
+
+Add:
+
+Supabase Realtime
+Live queue updates
+Estimated waiting time
+Queue states
+Notifications
+
+Phase 3 — Clinic
+
+Add:
+
+Receptionist
+Walk-in patients
+QR codes
+Appointments
+Daily analytics
+
+Phase 4 — Business
+
+Add:
+
+Subscriptions
+Payment gateway
+Doctor verification
+Advanced analytics
+SMS/WhatsApp notifications
+
+
+---
+
+35. Definition of Done
+
+The MVP is considered functional when this entire scenario works:
+
+Doctor registers
+        ↓
+Creates clinic
+        ↓
+Starts today's queue
+        ↓
+Patient opens clinic link
+        ↓
+Patient joins queue
+        ↓
+System generates token #1
+        ↓
+Doctor sees patient #1
+        ↓
+Doctor calls patient
+        ↓
+Patient status changes to CALLED
+        ↓
+Doctor starts consultation
+        ↓
+Status becomes CONSULTING
+        ↓
+Doctor completes consultation
+        ↓
+Status becomes COMPLETED
+        ↓
+Next patient automatically becomes active
+        ↓
+Patient's queue position updates
+        ↓
+Estimated waiting time updates
+
+Every step must work with real database data — no fake/mock queue data in the final MVP.
+
+
+---
+
+36. Final Product Principle
+
+The application should feel like:
+
+> “Uber's live trip tracking, but for a doctor's waiting queue.”
+
+
+
+The patient shouldn't need to repeatedly call the clinic asking:
+
+> “Doctor ke paas meri baari kab aayegi?”
+
+
+
+They should simply open QueueDoc and see:
+
+> Your token: #46
+Currently: #42
+3 patients ahead
+Estimated wait: 20 minutes
+We'll tell you when you're next.
+
+
+
+That is the core product.
