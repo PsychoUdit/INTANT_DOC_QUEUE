@@ -16,7 +16,8 @@ names — editable from the staff dashboard settings).
    seeds the demo clinic.
 3. **Copy your keys**: Project Settings → API →
    - `Project URL` → `VITE_SUPABASE_URL`
-   - `anon public` key → `VITE_SUPABASE_ANON_KEY`
+   - `anon public` / `publishable` key → `VITE_SUPABASE_PUBLISHABLE_KEY`
+     (`VITE_SUPABASE_ANON_KEY` is also supported as a fallback)
 4. Create `.env.local` from the template:
    ```bash
    copy .env.example .env.local
@@ -28,6 +29,10 @@ names — editable from the staff dashboard settings).
    npm run dev
    ```
 6. Open **http://localhost:5173**
+
+> Deploying to Vercel? `.env.local` is local-only and gitignored. Add the same
+> `VITE_*` variables in **Vercel → Project Settings → Environment Variables**,
+> then redeploy so Vite embeds them into the build.
 
 ## Demo script — pitching a doctor
 
@@ -62,7 +67,8 @@ Open **two browser windows side by side** (or one on phone + one on laptop).
 | Env var | Default | Purpose |
 |---|---|---|
 | `VITE_SUPABASE_URL` | — | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | — | Supabase anon key |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | — | Supabase publishable key (preferred) |
+| `VITE_SUPABASE_ANON_KEY` | — | Supabase anon key (fallback when publishable key is unset) |
 | `VITE_STAFF_PIN` | `1234` | Staff dashboard PIN |
 | `VITE_APP_URL` | `https://queuedoc.example.com` | QR destination — **placeholder, replace before printing** |
 | `VITE_CLINIC_SLUG` | `indore-family-clinic` | Demo clinic slug |
